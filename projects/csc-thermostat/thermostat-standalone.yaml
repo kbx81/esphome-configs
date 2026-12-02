@@ -933,6 +933,8 @@ sensor:
       id: esp_thermostat_bme680_humidity
       name: BME680 Humidity
       entity_category: diagnostic
+      filters:
+        - throttle: 60s
       on_value:
         then:
           - lambda: |-
@@ -943,6 +945,8 @@ sensor:
       id: esp_thermostat_bme680_pressure
       name: BME680 Pressure
       entity_category: diagnostic
+      filters:
+        - throttle: 60s
       on_value:
         then:
           - lambda: |-
@@ -953,6 +957,8 @@ sensor:
       id: esp_thermostat_bme680_gas_resistance
       name: BME680 Gas Resistance
       entity_category: diagnostic
+      filters:
+        - throttle: 60s
       # on_value:
       #   then:
       #     - lambda: |-
@@ -962,6 +968,8 @@ sensor:
       id: esp_thermostat_bme680_iaq
       name: BME680 IAQ
       entity_category: diagnostic
+      filters:
+        - throttle: 60s
       on_value:
         then:
           - script.execute:
@@ -975,10 +983,14 @@ sensor:
       id: esp_thermostat_bme680_eco2
       name: BME680 eCO2
       entity_category: diagnostic
+      filters:
+        - throttle: 60s
     breath_voc_equivalent:
       id: esp_thermostat_bme680_evoc
       name: BME680 Breath eVOC
       entity_category: diagnostic
+      filters:
+        - throttle: 60s
   # BME680 sensor
   # - platform: bme680
   #   address: 0x77
